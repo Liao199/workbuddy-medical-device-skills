@@ -20,7 +20,7 @@ This repository converts [Liao199/dsh-medical-device-skills](https://github.com/
 | Version | 1.1.0 |
 | Bundled skills | All five skills above, offline and self-contained |
 
-The expert package contains the WorkBuddy v2 metadata in `.codebuddy-plugin/plugin.json`, an Agent prompt with skill routing in `agents/medical-device-regulatory-expert.md`, a 512×512 PNG avatar, and complete copies of all five skills under `skills/`. Installation writes the native `plugins/marketplaces/my-experts/.codebuddy-plugin/marketplace.json` entry and an adoption marker, then open WorkBuddy and choose **BHKY合规领航员** in Expert Center. No npm, Cordis, MCP or host-plugin runtime is needed.
+The expert package contains the WorkBuddy v2 metadata in `.codebuddy-plugin/plugin.json`, an Agent prompt with skill routing in `agents/medical-device-regulatory-expert.md`, a 512×512 PNG avatar, and complete copies of all five skills under `skills/`. See [how the expert and skills are implemented](docs/how-it-works.zh.md) for the routing chain, deliverables, and limits. Installation writes the native `plugins/marketplaces/my-experts/.codebuddy-plugin/marketplace.json` entry and an adoption marker, then open WorkBuddy and choose **BHKY合规领航员** in Expert Center. No npm, Cordis, MCP or host-plugin runtime is needed.
 
 ## One-sentence install through WorkBuddy
 

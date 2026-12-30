@@ -389,6 +389,7 @@ def package_all(root: Path, output_dir: Path) -> list[Path]:
         "NOTICE",
         "skills",
         "expert",
+        "docs",
         "scripts",
         "test",
         "install.ps1",

@@ -20,7 +20,7 @@
 | 版本 | 1.1.0 |
 | 内置技能 | `jim-13485-gmp`、`jim-sted-mdr-50k`、`jim-reg-kb`、`jim-bartender-ifu`、`jim-checkshelf` |
 
-选择该专家后，它会把用户问题按“注册路径 / 技术文档 / 质量体系与内审 / 标签 IFU / 合规评分”路由到对应内置技能，并遵循技能里的工作流、参考资料和脚本。专家包包含：
+选择该专家后，它会把用户问题按“注册路径 / 技术文档 / 质量体系与内审 / 标签 IFU / 合规评分”路由到对应内置技能，并遵循技能里的工作流、参考资料和脚本。实现细节、每个技能的交付物和能力边界见 [专家与技能实现说明](docs/how-it-works.zh.md)。专家包包含：
 
 - `.codebuddy-plugin/plugin.json`：WorkBuddy 原生专家元数据、3 个标签、3 个引导提问、分类与头像声明；
 - `agents/medical-device-regulatory-expert.md`：统一人设、技能路由、专业流程和证据规则；

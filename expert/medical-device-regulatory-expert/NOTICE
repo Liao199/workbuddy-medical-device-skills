@@ -110,6 +110,9 @@ WorkBuddy native Expert addition (2026-12-30)
   and create the local WorkBuddy adoption marker. Added an Expert ZIP and
   validation/regression checks. No marketplace publishing or endorsement by
   WorkBuddy, MedXpert, or any regulator is implied.
+- Added docs/how-it-works.zh.md to explain the expert routing, the five skill
+  workflows, deliverables, and capability limits. Documentation only; skill
+  bodies and regulatory references are unchanged.
 
 Trademarks
 ----------
