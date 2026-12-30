@@ -34,7 +34,7 @@
 把下面整句直接发给 Windows 版 WorkBuddy；它会下载 `main` 分支并一次装好 **5 个独立技能 + 原生专家**，重复发送同一句即可更新：
 
 ```text
-请用 PowerShell 运行 `irm https://github.com/Liao199/workbuddy-medical-device-skills/releases/download/0.5.0-workbuddy.1/install-online.ps1 | iex`，把 WorkBuddy 医疗器械技能包和“注册合规领航员”原生专家装好并核对；如果 GitHub 下载超时请自动重试几次。
+请用 PowerShell 运行 `irm https://github.com/Liao199/workbuddy-medical-device-skills/releases/download/0.5.0-workbuddy.1/install-online-0.5.0.ps1 | iex`，把 WorkBuddy 医疗器械技能包和“注册合规领航员”原生专家装好并核对；如果 GitHub 下载超时请自动重试几次。
 ```
 
 引导脚本只下载本公开仓库，检查压缩包里的 `install.ps1` 后调用同一个带校验、备份、回滚的安装器，临时文件自动清理。源码可审查：[install-online.ps1](install-online.ps1)、[scripts/install.py](scripts/install.py)、[scripts/_expert.py](scripts/_expert.py)。
