@@ -1,23 +1,23 @@
-# WorkBuddy 医疗器械技能包 + 原生专家「注册合规领航员」
+# WorkBuddy 医疗器械技能包 + 原生专家「BHKY合规领航员」
 
 把 `Liao199/dsh-medical-device-skills` 从 **DeepSeek Harness（DSH）Cordis 插件**转换成 **WorkBuddy 原生交付包**：
 
-- **1 个可在专家中心直接选择的 Agent 型专家**：`注册合规领航员`（`medical-device-regulatory-expert`）。
+- **1 个可在专家中心直接选择的 Agent 型专家**：`BHKY合规领航员`（`medical-device-regulatory-expert`）。
 - **5 个可独立调用的 WorkBuddy 用户技能**：原技能的名称、正文、参考资料和触发词全部保留。
 - 一个安装器同时完成技能目录安装、专家目录安装与 `my-experts` 市场注册，并自动备份旧版本。
 
-![注册合规领航员头像](expert/medical-device-regulatory-expert/avatars/expert.png)
+![BHKY合规领航员头像](expert/medical-device-regulatory-expert/avatars/expert.png)
 
-## 原生专家：注册合规领航员
+## 原生专家：BHKY合规领航员
 
 | 字段 | 内容 |
 |---|---|
 | 专家 ID / `name` | `medical-device-regulatory-expert` |
-| 显示名 | 注册合规领航员（MedReg Navigator） |
+| 显示名 | BHKY合规领航员（BHKY Compliance Navigator） |
 | 职业定位 | 医疗器械注册与合规顾问 |
 | 类型 | `agent`（单专家） |
 | 行业分类 | `12-IndustryConsultant`（行业顾问） |
-| 版本 | 1.0.0 |
+| 版本 | 1.1.0 |
 | 内置技能 | `jim-13485-gmp`、`jim-sted-mdr-50k`、`jim-reg-kb`、`jim-bartender-ifu`、`jim-checkshelf` |
 
 选择该专家后，它会把用户问题按“注册路径 / 技术文档 / 质量体系与内审 / 标签 IFU / 合规评分”路由到对应内置技能，并遵循技能里的工作流、参考资料和脚本。专家包包含：
@@ -27,19 +27,19 @@
 - `skills/`：完整内置 5 个技能，可离线使用，逐文件与主技能包一致；
 - `avatars/expert.png`：512×512 PNG，67 KB，符合专家头像规范。
 
-安装后打开 WorkBuddy，在**专家中心 → 我的专家**选择 **注册合规领航员**；若列表尚未刷新，重启 WorkBuddy。安装器同时写入原生注册表 `plugins/marketplaces/my-experts/.codebuddy-plugin/marketplace.json`，并放置本地采用标记，让 WorkBuddy 的自定义专家监视器识别这次安装。
+安装后打开 WorkBuddy，在**专家中心 → 我的专家**选择 **BHKY合规领航员**；若列表尚未刷新，重启 WorkBuddy。安装器同时写入原生注册表 `plugins/marketplaces/my-experts/.codebuddy-plugin/marketplace.json`，并放置本地采用标记，让 WorkBuddy 的自定义专家监视器识别这次安装。
 
 ## 给 WorkBuddy 的一句话（从 GitHub 自动安装）
 
 把下面整句直接发给 Windows 版 WorkBuddy；它会下载 `main` 分支并一次装好 **5 个独立技能 + 原生专家**，重复发送同一句即可更新：
 
 ```text
-请用 PowerShell 运行 `irm https://github.com/Liao199/workbuddy-medical-device-skills/releases/download/0.5.0-workbuddy.1/install-online-0.5.0.ps1 | iex`，把 WorkBuddy 医疗器械技能包和“注册合规领航员”原生专家装好并核对；如果 GitHub 下载超时请自动重试几次。
+请用 PowerShell 运行 `irm https://github.com/Liao199/workbuddy-medical-device-skills/releases/download/0.5.1-workbuddy.1/install-online-0.5.1.ps1 | iex`，把 WorkBuddy 医疗器械技能包和“BHKY合规领航员”原生专家装好并核对；如果 GitHub 下载超时请自动重试几次。
 ```
 
 引导脚本只下载本公开仓库，检查压缩包里的 `install.ps1` 后调用同一个带校验、备份、回滚的安装器，临时文件自动清理。源码可审查：[install-online.ps1](install-online.ps1)、[scripts/install.py](scripts/install.py)、[scripts/_expert.py](scripts/_expert.py)。
 
-GitHub Releases 同时提供构建好的压缩包：<https://github.com/Liao199/workbuddy-medical-device-skills/releases/tag/0.5.0-workbuddy.1>。
+GitHub Releases 同时提供构建好的压缩包：<https://github.com/Liao199/workbuddy-medical-device-skills/releases/tag/0.5.1-workbuddy.1>。
 
 ## 安装方式
 
@@ -75,7 +75,7 @@ python -X utf8 scripts/install.py
 │   ├── jim-bartender-ifu\SKILL.md
 │   └── jim-checkshelf\SKILL.md
 └── plugins\marketplaces\my-experts\
-    ├── .codebuddy-plugin\marketplace.json       # 注册“注册合规领航员”
+    ├── .codebuddy-plugin\marketplace.json       # 注册“BHKY合规领航员”
     └── plugins\medical-device-regulatory-expert\
         ├── .codebuddy-plugin\plugin.json
         ├── agents\medical-device-regulatory-expert.md
@@ -119,7 +119,7 @@ python -X utf8 .\scripts\package.py
 
 - `dist/workbuddy-experts/medical-device-regulatory-expert.zip`：WorkBuddy 原生专家 ZIP，顶层就是专家目录，内含 `.codebuddy-plugin/plugin.json`、Agent、头像和 5 个技能，符合 `expert-manager/package_expert.py` 的布局。可通过 WorkBuddy 专家包导入/分发流程对接，或用本仓库安装器直接注册。
 - `dist/workbuddy-skills/jim-*.zip`：5 个独立的 WorkBuddy 单技能导入包，每个 ZIP 顶层是一个技能目录。只导入 GMP 时仍需同时导入 `jim-reg-kb`。
-- `dist/workbuddy-medical-device-skills-0.5.0-workbuddy.1.zip`：完整离线分发包。解压后运行 `install.ps1`，一次得到 5 个技能与原生专家。
+- `dist/workbuddy-medical-device-skills-0.5.1-workbuddy.1.zip`：完整离线分发包。解压后运行 `install.ps1`，一次得到 5 个技能与原生专家。
 - `dist/SHA256SUMS.txt`：上述 7 个 ZIP 的 SHA-256 校验值。
 
 也可不使用安装器，把 `skills\jim-*` 复制到 `%USERPROFILE%\.workbuddy\skills\`；专家则需放到 `%USERPROFILE%\.workbuddy\plugins\marketplaces\my-experts\plugins\medical-device-regulatory-expert\` 并登记到同市场 `.codebuddy-plugin\marketplace.json`，推荐直接运行安装器。

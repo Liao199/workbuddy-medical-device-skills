@@ -19,7 +19,7 @@ from urllib.parse import unquote
 
 
 PACKAGE_NAME = "workbuddy-medical-device-skills"
-PACKAGE_VERSION = "0.5.0-workbuddy.1"
+PACKAGE_VERSION = "0.5.1-workbuddy.1"
 SKILL_NAMES = (
     "jim-13485-gmp",
     "jim-sted-mdr-50k",

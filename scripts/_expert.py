@@ -30,8 +30,8 @@ from _common import (
 
 
 EXPERT_NAME = "medical-device-regulatory-expert"
-EXPERT_VERSION = "1.0.0"
-EXPERT_DISPLAY_NAME = "注册合规领航员"
+EXPERT_VERSION = "1.1.0"
+EXPERT_DISPLAY_NAME = "BHKY合规领航员"
 EXPERT_CATEGORY = "12-IndustryConsultant"
 EXPERT_AGENT = f"agents/{EXPERT_NAME}.md"
 EXPERT_AVATAR = "avatars/expert.png"

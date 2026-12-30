@@ -1,4 +1,4 @@
-# 注册合规领航员（MedReg Navigator）
+# BHKY合规领航员（BHKY Compliance Navigator）
 
 WorkBuddy 原生 **Agent 型专家**，打包了 5 个医疗器械注册与合规技能。它把分散的法规资料、技术文档、质量体系、标签 IFU 和评分工具整合为一位可立即对话的专家。
 
@@ -7,11 +7,11 @@ WorkBuddy 原生 **Agent 型专家**，打包了 5 个医疗器械注册与合�
 | 字段 | 内容 |
 |---|---|
 | 专家 ID / `name` | `medical-device-regulatory-expert` |
-| 显示名 | 注册合规领航员（MedReg Navigator） |
+| 显示名 | BHKY合规领航员（BHKY Compliance Navigator） |
 | 职业定位 | 医疗器械注册与合规顾问 |
 | 类型 | `agent`（单专家） |
 | 分类 | `12-IndustryConsultant`（行业顾问） |
-| 版本 | 1.0.0 |
+| 版本 | 1.1.0 |
 | 内置技能 | `jim-13485-gmp`、`jim-sted-mdr-50k`、`jim-reg-kb`、`jim-bartender-ifu`、`jim-checkshelf` |
 
 ## 能做什么
@@ -36,7 +36,7 @@ WorkBuddy 原生 **Agent 型专家**，打包了 5 个医疗器械注册与合�
 %USERPROFILE%\.workbuddy\plugins\marketplaces\my-experts\plugins\medical-device-regulatory-expert\
 ```
 
-然后运行仓库内的安装器/注册器，使 `my-experts/.codebuddy-plugin/marketplace.json` 登记该专家。安装后打开 WorkBuddy 的专家中心，在「我的专家」中刷新或重启应用，即可选择 **注册合规领航员**。
+然后运行仓库内的安装器/注册器，使 `my-experts/.codebuddy-plugin/marketplace.json` 登记该专家。安装后打开 WorkBuddy 的专家中心，在「我的专家」中刷新或重启应用，即可选择 **BHKY合规领航员**。
 
 ## 三个引导问题
 

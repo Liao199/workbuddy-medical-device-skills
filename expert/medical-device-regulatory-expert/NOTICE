@@ -99,7 +99,7 @@ WorkBuddy adaptation (2026-12-30)
 WorkBuddy native Expert addition (2026-12-30)
 ----------------------------------------------
 - Added expert/medical-device-regulatory-expert, a WorkBuddy v2 Agent-type
-  expert named "注册合规领航员 / MedReg Navigator".
+  expert named "BHKY合规领航员 / BHKY Compliance Navigator".
 - Added original expert metadata, routing prompt, README, and a generated
   512x512 PNG avatar. The expert tooling and added text are Apache-2.0.
 - The expert bundles unchanged copies of the five skill directories under

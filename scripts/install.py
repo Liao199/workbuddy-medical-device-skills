@@ -14,7 +14,7 @@ from _expert import EXPERT_NAME, install_expert, validate_expert_package
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="把 5 个医疗器械技能和原生专家「注册合规领航员」安装到 WorkBuddy 用户目录"
+        description="把 5 个医疗器械技能和原生专家「BHKY合规领航员」安装到 WorkBuddy 用户目录"
     )
     parser.add_argument("--home", type=Path, default=None, help="WorkBuddy 用户目录；默认读取 WORKBUDDY_HOME、WORKBUDDY_CONFIG_DIR 或 ~/.workbuddy")
     parser.add_argument("--only", action="append", choices=SKILL_NAMES, help="只安装指定技能，可重复传入（此时跳过专家）")

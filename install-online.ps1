@@ -4,7 +4,7 @@
 Download the published WorkBuddy skill package from GitHub and install it.
 
 .EXAMPLE
-irm https://github.com/Liao199/workbuddy-medical-device-skills/releases/download/0.5.0-workbuddy.1/install-online-0.5.0.ps1 | iex
+irm https://github.com/Liao199/workbuddy-medical-device-skills/releases/download/0.5.1-workbuddy.1/install-online-0.5.1.ps1 | iex
 #>
 [CmdletBinding()]
 param(

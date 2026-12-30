@@ -50,7 +50,7 @@ class WorkBuddyPackageTests(unittest.TestCase):
     def test_native_expert_validates_with_five_bundled_skills(self) -> None:
         report = validate_expert_package(ROOT)
         self.assertEqual(report.name, EXPERT_NAME)
-        self.assertEqual(report.display_name_zh, "注册合规领航员")
+        self.assertEqual(report.display_name_zh, "BHKY合规领航员")
         self.assertEqual(set(report.skills), set(SKILL_NAMES))
         self.assertEqual((report.avatar_width, report.avatar_height), (512, 512))
         self.assertLessEqual(report.avatar_bytes, 500 * 1024)

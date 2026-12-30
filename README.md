@@ -2,7 +2,7 @@
 
 This repository converts [Liao199/dsh-medical-device-skills](https://github.com/Liao199/dsh-medical-device-skills) into a **native WorkBuddy delivery package**:
 
-- **One selectable Agent Expert** — “注册合规领航员 / MedReg Navigator” (`medical-device-regulatory-expert`) — registered in **Expert Center → My Experts**.
+- **One selectable Agent Expert** — “BHKY合规领航员 / BHKY Compliance Navigator” (`medical-device-regulatory-expert`) — registered in **Expert Center → My Experts**.
 - **Five independent WorkBuddy user skills** — `jim-13485-gmp`, `jim-sted-mdr-50k`, `jim-reg-kb`, `jim-bartender-ifu`, `jim-checkshelf` — with upstream content preserved.
 - One installer for skills, the expert directory and the native `my-experts` marketplace registry, with backups and rollback.
 
@@ -13,24 +13,24 @@ This repository converts [Liao199/dsh-medical-device-skills](https://github.com/
 | Field | Value |
 |---|---|
 | Expert ID | `medical-device-regulatory-expert` |
-| Display name | 注册合规领航员 / MedReg Navigator |
+| Display name | BHKY合规领航员 / BHKY Compliance Navigator |
 | Profession | 医疗器械注册与合规顾问 / Medical Device Regulatory & Compliance Advisor |
 | Type | `agent` |
 | Category | `12-IndustryConsultant` |
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 | Bundled skills | All five skills above, offline and self-contained |
 
-The expert package contains the WorkBuddy v2 metadata in `.codebuddy-plugin/plugin.json`, an Agent prompt with skill routing in `agents/medical-device-regulatory-expert.md`, a 512×512 PNG avatar, and complete copies of all five skills under `skills/`. Installation writes the native `plugins/marketplaces/my-experts/.codebuddy-plugin/marketplace.json` entry and an adoption marker, then open WorkBuddy and choose **注册合规领航员** in Expert Center. No npm, Cordis, MCP or host-plugin runtime is needed.
+The expert package contains the WorkBuddy v2 metadata in `.codebuddy-plugin/plugin.json`, an Agent prompt with skill routing in `agents/medical-device-regulatory-expert.md`, a 512×512 PNG avatar, and complete copies of all five skills under `skills/`. Installation writes the native `plugins/marketplaces/my-experts/.codebuddy-plugin/marketplace.json` entry and an adoption marker, then open WorkBuddy and choose **BHKY合规领航员** in Expert Center. No npm, Cordis, MCP or host-plugin runtime is needed.
 
 ## One-sentence install through WorkBuddy
 
 Send this single sentence to WorkBuddy on Windows; it installs or updates both the five standalone skills and the native expert:
 
 ```text
-请用 PowerShell 运行 `irm https://github.com/Liao199/workbuddy-medical-device-skills/releases/download/0.5.0-workbuddy.1/install-online-0.5.0.ps1 | iex`，把 WorkBuddy 医疗器械技能包和“注册合规领航员”原生专家装好并核对；如果 GitHub 下载超时请自动重试几次。
+请用 PowerShell 运行 `irm https://github.com/Liao199/workbuddy-medical-device-skills/releases/download/0.5.1-workbuddy.1/install-online-0.5.1.ps1 | iex`，把 WorkBuddy 医疗器械技能包和“BHKY合规领航员”原生专家装好并核对；如果 GitHub 下载超时请自动重试几次。
 ```
 
-The bootstrap downloads this public repository, checks for `install.ps1`, then uses the same validated, backed-up, rollback-capable installer. Built archives are available at <https://github.com/Liao199/workbuddy-medical-device-skills/releases/tag/0.5.0-workbuddy.1>.
+The bootstrap downloads this public repository, checks for `install.ps1`, then uses the same validated, backed-up, rollback-capable installer. Built archives are available at <https://github.com/Liao199/workbuddy-medical-device-skills/releases/tag/0.5.1-workbuddy.1>.
 
 ## Install locally
 
@@ -66,7 +66,7 @@ Packaging produces:
 
 - `dist/workbuddy-experts/medical-device-regulatory-expert.zip` — native Expert ZIP with one top-level expert directory, `.codebuddy-plugin/plugin.json`, Agent, avatar and bundled skills.
 - `dist/workbuddy-skills/jim-*.zip` — five single-skill WorkBuddy ZIPs (top level `<skill>/SKILL.md`).
-- `dist/workbuddy-medical-device-skills-0.5.0-workbuddy.1.zip` — complete offline source bundle; extract and run `install.ps1`.
+- `dist/workbuddy-medical-device-skills-0.5.1-workbuddy.1.zip` — complete offline source bundle; extract and run `install.ps1`.
 - `dist/SHA256SUMS.txt` — SHA-256 checksums for all seven ZIP archives.
 
 The checks cover packaging, installation, native marketplace registration, relative links, avatar dimensions/size, skill duplication integrity and source hashes; they do not claim end-to-end model-answer quality. See [README.zh.md](README.zh.md) for full Chinese instructions, the Expert card, routing behavior and license notes.
