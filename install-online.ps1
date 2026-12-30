@@ -4,7 +4,7 @@
 Download the published WorkBuddy skill package from GitHub and install it.
 
 .EXAMPLE
-irm https://github.com/Liao199/workbuddy-medical-device-skills/releases/latest/download/install-online.ps1 | iex
+irm https://github.com/Liao199/workbuddy-medical-device-skills/releases/download/0.5.0-workbuddy.1/install-online.ps1 | iex
 #>
 [CmdletBinding()]
 param(
@@ -21,6 +21,27 @@ try {
     # Newer runtimes can already have a suitable TLS default.
 }
 
+function Invoke-PackageDownload {
+    param(
+        [Parameter(Mandatory = $true)][string]$Uri,
+        [Parameter(Mandatory = $true)][string]$OutFile,
+        [int]$Attempts = 4
+    )
+    for ($attempt = 1; $attempt -le $Attempts; $attempt++) {
+        try {
+            Invoke-WebRequest -Uri $Uri -OutFile $OutFile -UseBasicParsing -ErrorAction Stop
+            if ((Test-Path -LiteralPath $OutFile -PathType Leaf) -and (Get-Item -LiteralPath $OutFile).Length -gt 0) {
+                return
+            }
+            throw "Downloaded package is empty."
+        } catch {
+            if ($attempt -eq $Attempts) { throw }
+            Write-Warning "Download attempt $attempt failed; retrying."
+            Start-Sleep -Seconds (2 * $attempt)
+        }
+    }
+}
+
 $RepositoryUrl = $RepositoryUrl.TrimEnd("/")
 if ($RepositoryUrl -notmatch "^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$") {
     throw "RepositoryUrl must be a canonical https://github.com/<owner>/<repo> URL."
@@ -35,7 +56,7 @@ try {
     $zipPath = Join-Path $tempRoot "package.zip"
     $archiveUrl = "$RepositoryUrl/archive/refs/heads/$Branch.zip"
     Write-Host "Downloading $archiveUrl"
-    Invoke-WebRequest -Uri $archiveUrl -OutFile $zipPath -UseBasicParsing
+    Invoke-PackageDownload -Uri $archiveUrl -OutFile $zipPath
     Expand-Archive -LiteralPath $zipPath -DestinationPath $tempRoot -Force
     $directories = @(Get-ChildItem -LiteralPath $tempRoot -Directory)
     if ($directories.Count -ne 1) {

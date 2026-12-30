@@ -27,7 +27,7 @@ The expert package contains the WorkBuddy v2 metadata in `.codebuddy-plugin/plug
 Send this single sentence to WorkBuddy on Windows; it installs or updates both the five standalone skills and the native expert:
 
 ```text
-请用 PowerShell 运行 `irm https://github.com/Liao199/workbuddy-medical-device-skills/releases/latest/download/install-online.ps1 | iex`，把 WorkBuddy 医疗器械技能包和“注册合规领航员”原生专家装好并核对。
+请用 PowerShell 运行 `irm https://github.com/Liao199/workbuddy-medical-device-skills/releases/download/0.5.0-workbuddy.1/install-online.ps1 | iex`，把 WorkBuddy 医疗器械技能包和“注册合规领航员”原生专家装好并核对；如果 GitHub 下载超时请自动重试几次。
 ```
 
 The bootstrap downloads this public repository, checks for `install.ps1`, then uses the same validated, backed-up, rollback-capable installer. Built archives are available at <https://github.com/Liao199/workbuddy-medical-device-skills/releases/tag/0.5.0-workbuddy.1>.
