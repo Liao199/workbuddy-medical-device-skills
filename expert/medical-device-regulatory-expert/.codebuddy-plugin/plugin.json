@@ -1,0 +1,82 @@
+{
+  "name": "medical-device-regulatory-expert",
+  "version": "1.0.0",
+  "description": "An integrated medical-device regulatory and compliance expert for global pathways, STED technical files, GMP/ISO 13485, labeling and IFU, and evidence-based compliance scoring.",
+  "author": {
+    "name": "Liao199",
+    "email": "136327777+Liao199@users.noreply.github.com"
+  },
+  "homepage": "https://github.com/Liao199/workbuddy-medical-device-skills",
+  "license": "Apache-2.0 AND MIT",
+  "keywords": [
+    "medical-device",
+    "regulatory-affairs",
+    "compliance",
+    "STED",
+    "ISO 13485",
+    "MDR",
+    "FDA",
+    "NMPA",
+    "IFU",
+    "workbuddy-expert"
+  ],
+  "agents": [
+    "./agents/medical-device-regulatory-expert.md"
+  ],
+  "skills": [
+    "./skills/jim-13485-gmp",
+    "./skills/jim-sted-mdr-50k",
+    "./skills/jim-reg-kb",
+    "./skills/jim-bartender-ifu",
+    "./skills/jim-checkshelf"
+  ],
+  "expertType": "agent",
+  "agentName": "medical-device-regulatory-expert",
+  "displayName": {
+    "en": "MedReg Navigator",
+    "zh": "注册合规领航员"
+  },
+  "profession": {
+    "en": "Medical Device Regulatory & Compliance Advisor",
+    "zh": "医疗器械注册与合规顾问"
+  },
+  "displayDescription": {
+    "en": "Integrated medical-device advisor for market pathways, STED technical files, ISO 13485/GMP audits, labeling and IFU, and evidence-based compliance scoring.",
+    "zh": "统筹医疗器械注册路径、STED技术文档、GMP内审、标签IFU与合规评分，给出有据可查的交付建议。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "12-IndustryConsultant",
+  "defaultInitPrompt": {
+    "zh": "我是医疗器械注册与合规顾问。先告诉我产品名称、目标市场、器械类别和当前阶段，我会帮你判断注册路径、资料缺口和下一步。",
+    "en": "I am your medical-device regulatory and compliance advisor. Tell me the product, target markets, device class, and current stage; I will map the pathway, evidence gaps, and next steps."
+  },
+  "plugin": "medical-device-regulatory-expert",
+  "tags": [
+    {
+      "en": "Medical Device Regulatory",
+      "zh": "医疗器械注册"
+    },
+    {
+      "en": "Quality & Compliance",
+      "zh": "质量与合规"
+    },
+    {
+      "en": "Technical Documentation",
+      "zh": "技术文档"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "我是医疗器械注册与合规顾问。先告诉我产品名称、目标市场、器械类别和当前阶段，我会帮你判断注册路径、资料缺口和下一步。",
+      "en": "I am your medical-device regulatory and compliance advisor. Tell me the product, target markets, device class, and current stage; I will map the pathway, evidence gaps, and next steps."
+    },
+    {
+      "zh": "请对比中国、欧盟和美国的主要注册路径，并告诉我下一步要准备哪些核心资料。",
+      "en": "Compare the main registration pathways in China, the EU, and the US, and tell me which core materials to prepare next."
+    },
+    {
+      "zh": "请对以下产品资料做一次合规差距评估，输出评分、证据缺口和整改优先级。",
+      "en": "Assess the compliance gaps in the product materials below and output scores, evidence gaps, and remediation priorities."
+    }
+  ]
+}

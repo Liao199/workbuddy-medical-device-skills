@@ -1,45 +1,57 @@
-# WorkBuddy medical-device skills
+# WorkBuddy medical-device skills + native Expert
 
-This repository converts [Liao199/dsh-medical-device-skills](https://github.com/Liao199/dsh-medical-device-skills) from a DeepSeek Harness (DSH) Cordis bundle into a **native WorkBuddy user-skill package**. The five skills keep their upstream names, bodies, references and triggers:
+This repository converts [Liao199/dsh-medical-device-skills](https://github.com/Liao199/dsh-medical-device-skills) into a **native WorkBuddy delivery package**:
 
-| Skill | Purpose |
+- **One selectable Agent Expert** — “注册合规领航员 / MedReg Navigator” (`medical-device-regulatory-expert`) — registered in **Expert Center → My Experts**.
+- **Five independent WorkBuddy user skills** — `jim-13485-gmp`, `jim-sted-mdr-50k`, `jim-reg-kb`, `jim-bartender-ifu`, `jim-checkshelf` — with upstream content preserved.
+- One installer for skills, the expert directory and the native `my-experts` marketplace registry, with backups and rollback.
+
+![Registered compliance navigator avatar](expert/medical-device-regulatory-expert/avatars/expert.png)
+
+## Native Expert
+
+| Field | Value |
 |---|---|
-| `jim-13485-gmp` | GMP / ISO 13485 documents, process and sterilization validation, pre-registration internal audits |
-| `jim-sted-mdr-50k` | Technical documentation / STED, EU MDR, US 510(k) / eSTAR, CN and JP comparisons |
-| `jim-reg-kb` | Medical-device regulatory knowledge base and official-source hubs |
-| `jim-bartender-ifu` | Labeling, IFU, symbols and reprocessing information |
-| `jim-checkshelf` | Eight-dimension compliance self-score and dependency-free HTML scorecard |
+| Expert ID | `medical-device-regulatory-expert` |
+| Display name | 注册合规领航员 / MedReg Navigator |
+| Profession | 医疗器械注册与合规顾问 / Medical Device Regulatory & Compliance Advisor |
+| Type | `agent` |
+| Category | `12-IndustryConsultant` |
+| Version | 1.0.0 |
+| Bundled skills | All five skills above, offline and self-contained |
 
-## What changed
-
-DSH mounted the collection through a Cordis plugin (`cordis.patch.yml`, `package.json` and `lib/index.js`). WorkBuddy instead discovers `~/.workbuddy/skills/<name>/SKILL.md` directly and loads `references/` and `scripts/` on demand. The DSH-only wrapper is removed; the skill files are byte-for-byte upstream. No npm, Cordis, MCP or host-plugin installation is needed.
+The expert package contains the WorkBuddy v2 metadata in `.codebuddy-plugin/plugin.json`, an Agent prompt with skill routing in `agents/medical-device-regulatory-expert.md`, a 512×512 PNG avatar, and complete copies of all five skills under `skills/`. Installation writes the native `plugins/marketplaces/my-experts/.codebuddy-plugin/marketplace.json` entry and an adoption marker, then open WorkBuddy and choose **注册合规领航员** in Expert Center. No npm, Cordis, MCP or host-plugin runtime is needed.
 
 ## One-sentence install through WorkBuddy
 
-Send this single sentence to WorkBuddy on Windows:
+Send this single sentence to WorkBuddy on Windows; it installs or updates both the five standalone skills and the native expert:
 
 ```text
-请用 PowerShell 运行 `irm https://github.com/Liao199/workbuddy-medical-device-skills/raw/refs/heads/main/install-online.ps1 | iex`，把 WorkBuddy 医疗器械技能包装好并核对 5 个技能。
+请用 PowerShell 运行 `irm https://github.com/Liao199/workbuddy-medical-device-skills/raw/refs/heads/main/install-online.ps1 | iex`，把 WorkBuddy 医疗器械技能包和“注册合规领航员”原生专家装好并核对。
 ```
 
-The bootstrap script downloads only this public repository, checks for `install.ps1`, and then delegates to the same validating, backup-and-rollback installer. Send the same sentence again to update. Built archives are also available at <https://github.com/Liao199/workbuddy-medical-device-skills/releases/tag/0.4.0-workbuddy.1>.
+The bootstrap downloads this public repository, checks for `install.ps1`, then uses the same validated, backed-up, rollback-capable installer. Built archives are available at <https://github.com/Liao199/workbuddy-medical-device-skills/releases/tag/0.5.0-workbuddy.1>.
 
-## Install
+## Install locally
 
-Python 3.10+ is needed for the installer; Node.js is not needed to use the skills. On Windows:
+Python 3.10+ is needed for the installer; Node.js is not needed to use the skills or Expert.
 
 ```powershell
 .\install.ps1 -DryRun       # preview, writes nothing
-.\install.ps1               # validate, stage, back up same-name skills, install all five
+.\install.ps1               # skills + native expert, with backups
 # If script execution is disabled:
 python -X utf8 .\scripts\install.py
 ```
 
-On Linux/macOS use `python3 -X utf8 scripts/install.py`.
+On Linux/macOS use `python3 -X utf8 scripts/install.py`. The WorkBuddy home is selected from `--home DIR`, `WORKBUDDY_HOME`, `WORKBUDDY_CONFIG_DIR`, or `~/.workbuddy`.
 
-The target is `%USERPROFILE%\.workbuddy\skills` (or `$WORKBUDDY_HOME/skills`). Existing same-name directories are backed up under `%USERPROFILE%\.workbuddy\skill-backups\medical-device-skills\<timestamp>`. The installer validates and stages first and rolls back a failed update. `--home DIR` selects another WorkBuddy home; `--only NAME` installs a subset. Install all five when possible because `jim-13485-gmp` links to a sibling reference in `jim-reg-kb`.
+- Standalone skills are copied to `<home>/skills/`.
+- The Expert is copied to `<home>/plugins/marketplaces/my-experts/plugins/medical-device-regulatory-expert/` and registered in that marketplace's `.codebuddy-plugin/marketplace.json`; existing unrelated marketplace entries are preserved.
+- Existing skills are backed up under `<home>/skill-backups/medical-device-skills/<timestamp>/`; the previous expert and marketplace manifest are backed up under `<home>/skill-backups/medical-device-regulatory-expert/<timestamp>/`.
+- `--no-skills` installs the Expert only. `--no-expert` or `--only NAME` installs skills only. `--no-backup` skips retained backups; `--dry-run` previews.
+- Start a new WorkBuddy conversation, or refresh/restart WorkBuddy before selecting the Expert in Expert Center.
 
-Start a new WorkBuddy conversation (restart WorkBuddy if the skill list did not refresh) and invoke a skill by name, for example “用 jim-checkshelf 给某产品做注册前合规自评”.
+For an Expert-only source install, run `python -X utf8 scripts/install.py --no-skills`.
 
 ## Package and verify
 
@@ -50,6 +62,11 @@ python -X utf8 .\scripts\package.py
 node test/qms-audit.mjs      # optional upstream content regression, needs Node.js
 ```
 
-`scripts/package.py` creates `dist/workbuddy-skills/<skill>.zip` for WorkBuddy's single-skill ZIP importer (each archive has `<skill>/SKILL.md` at its root), an all-in-one `dist/workbuddy-medical-device-skills-0.4.0-workbuddy.1.zip`, and `dist/SHA256SUMS.txt`. Alternatively extract the all-in-one archive and run its `install.ps1`, or copy the five `skills/jim-*` directories side by side into the WorkBuddy user skills directory.
+Packaging produces:
 
-The checks cover packaging, installation, relative links and source integrity; they do not claim end-to-end model-answer quality. See [README.zh.md](README.zh.md) for the full Chinese instructions, provenance and license notes.
+- `dist/workbuddy-experts/medical-device-regulatory-expert.zip` — native Expert ZIP with one top-level expert directory, `.codebuddy-plugin/plugin.json`, Agent, avatar and bundled skills.
+- `dist/workbuddy-skills/jim-*.zip` — five single-skill WorkBuddy ZIPs (top level `<skill>/SKILL.md`).
+- `dist/workbuddy-medical-device-skills-0.5.0-workbuddy.1.zip` — complete offline source bundle; extract and run `install.ps1`.
+- `dist/SHA256SUMS.txt` — SHA-256 checksums for all seven ZIP archives.
+
+The checks cover packaging, installation, native marketplace registration, relative links, avatar dimensions/size, skill duplication integrity and source hashes; they do not claim end-to-end model-answer quality. See [README.zh.md](README.zh.md) for full Chinese instructions, the Expert card, routing behavior and license notes.

@@ -24,7 +24,7 @@ def main() -> int:
     print("WorkBuddy 分发包已生成：")
     for item in outputs:
         print(f"- {item}  ({item.stat().st_size:,} bytes)")
-    print("提示：dist/workbuddy-skills/*.zip 是单技能导入包；整体 ZIP 解压后运行 install.ps1 可一次安装 5 个。")
+    print("提示：workbuddy-experts/*.zip 是原生专家包，workbuddy-skills/*.zip 是单技能包；整体 ZIP 解压后运行 install.ps1 可一次安装。")
     return 0
 
 

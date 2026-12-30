@@ -5,7 +5,7 @@
 from __future__ import annotations
 
 import hashlib
-import shutil
+import json
 import sys
 import tempfile
 import unittest
@@ -24,6 +24,12 @@ from _common import (  # noqa: E402
     package_skill_zip,
     validate_package,
 )
+from _expert import (  # noqa: E402
+    EXPERT_NAME,
+    install_expert,
+    package_expert_zip,
+    validate_expert_package,
+)
 
 
 def tree_digests(directory: Path) -> dict[str, str]:
@@ -40,6 +46,14 @@ class WorkBuddyPackageTests(unittest.TestCase):
         self.assertEqual(set(skill.name for skill in report.skills), set(SKILL_NAMES))
         self.assertGreater(report.local_links, 20)
         self.assertEqual(report.manifest_files, 4)
+
+    def test_native_expert_validates_with_five_bundled_skills(self) -> None:
+        report = validate_expert_package(ROOT)
+        self.assertEqual(report.name, EXPERT_NAME)
+        self.assertEqual(report.display_name_zh, "注册合规领航员")
+        self.assertEqual(set(report.skills), set(SKILL_NAMES))
+        self.assertEqual((report.avatar_width, report.avatar_height), (512, 512))
+        self.assertLessEqual(report.avatar_bytes, 500 * 1024)
 
     def test_dry_run_does_not_write(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -99,6 +113,79 @@ class WorkBuddyPackageTests(unittest.TestCase):
                     self.assertTrue(all("\\" not in name for name in names))
                     self.assertFalse(any("__pycache__" in name for name in names))
 
+    def test_expert_dry_run_does_not_write(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            home = Path(temporary) / "workbuddy-home"
+            result = install_expert(ROOT, home, dry_run=True)
+            self.assertTrue(result["dry_run"])
+            self.assertEqual(result["name"], EXPERT_NAME)
+            self.assertFalse(home.exists())
+
+    def test_fresh_expert_install_registers_native_marketplace(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            home = Path(temporary) / "workbuddy-home"
+            result = install_expert(ROOT, home, session_id="test-session-marker")
+            target = home / "plugins" / "marketplaces" / "my-experts" / "plugins" / EXPERT_NAME
+            manifest_path = home / "plugins" / "marketplaces" / "my-experts" / ".codebuddy-plugin" / "marketplace.json"
+            self.assertEqual(Path(result["target"]), target)
+            self.assertIsNone(result["backup_root"])
+            self.assertEqual((target / ".created-by-session").read_text(encoding="utf-8"), "test-session-marker")
+            source_digests = tree_digests(ROOT / "expert" / EXPERT_NAME)
+            installed_digests = tree_digests(target)
+            installed_digests.pop(".created-by-session")
+            self.assertEqual(source_digests, installed_digests)
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            self.assertEqual(manifest["name"], "my-experts")
+            self.assertEqual(len(manifest["plugins"]), 1)
+            self.assertEqual(manifest["plugins"][0]["name"], EXPERT_NAME)
+            self.assertEqual(manifest["plugins"][0]["source"], f"./plugins/{EXPERT_NAME}")
+
+    def test_expert_update_preserves_other_marketplace_entries(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            home = Path(temporary) / "workbuddy-home"
+            marketplace = home / "plugins" / "marketplaces" / "my-experts"
+            old_expert = marketplace / "plugins" / EXPERT_NAME
+            old_expert.mkdir(parents=True)
+            (old_expert / "stale.txt").write_text("old expert", encoding="utf-8")
+            manifest_path = marketplace / ".codebuddy-plugin" / "marketplace.json"
+            manifest_path.parent.mkdir(parents=True)
+            manifest_path.write_text(
+                json.dumps(
+                    {
+                        "name": "my-experts",
+                        "description": "test",
+                        "plugins": [
+                            {"name": "other-expert", "source": "./plugins/other-expert", "description": "keep"},
+                            {"name": EXPERT_NAME, "source": f"./plugins/{EXPERT_NAME}", "description": "old"},
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            result = install_expert(ROOT, home, session_id="update-session")
+            backup_root = Path(result["backup_root"])
+            self.assertEqual((backup_root / EXPERT_NAME / "stale.txt").read_text(encoding="utf-8"), "old expert")
+            self.assertTrue((backup_root / "marketplace.json.before").is_file())
+            self.assertFalse((old_expert / "stale.txt").exists())
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            self.assertEqual([p["name"] for p in manifest["plugins"]], ["other-expert", EXPERT_NAME])
+            self.assertEqual(manifest["plugins"][0]["description"], "keep")
+            self.assertNotEqual(manifest["plugins"][1]["description"], "old")
+
+    def test_expert_zip_is_native_and_self_contained(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            archive_path = package_expert_zip(ROOT, Path(temporary))
+            self.assertEqual(archive_path.name, f"{EXPERT_NAME}.zip")
+            with zipfile.ZipFile(archive_path) as archive:
+                names = archive.namelist()
+                top_levels = {name.split("/", 1)[0] for name in names}
+                self.assertEqual(top_levels, {EXPERT_NAME})
+                self.assertIn(f"{EXPERT_NAME}/.codebuddy-plugin/plugin.json", names)
+                self.assertIn(f"{EXPERT_NAME}/agents/{EXPERT_NAME}.md", names)
+                self.assertIn(f"{EXPERT_NAME}/avatars/expert.png", names)
+                self.assertIn(f"{EXPERT_NAME}/skills/jim-checkshelf/SKILL.md", names)
+                self.assertFalse(any(".created-by-session" in name or "__pycache__" in name for name in names))
+
     def test_full_bundle_and_checksums(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary) / "dist"
@@ -110,9 +197,10 @@ class WorkBuddyPackageTests(unittest.TestCase):
                 self.assertIn(f"{PACKAGE_NAME}/install.ps1", names)
                 self.assertIn(f"{PACKAGE_NAME}/install-online.ps1", names)
                 self.assertIn(f"{PACKAGE_NAME}/skills/jim-checkshelf/SKILL.md", names)
+                self.assertIn(f"{PACKAGE_NAME}/expert/{EXPERT_NAME}/.codebuddy-plugin/plugin.json", names)
                 self.assertFalse(any("/dist/" in name or "/.git/" in name for name in names))
             checksums = (output / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines()
-            self.assertEqual(len(checksums), 6)
+            self.assertEqual(len(checksums), 7)
             for line in checksums:
                 digest, relative = line.split("  ", 1)
                 self.assertEqual(hashlib.sha256((output / relative).read_bytes()).hexdigest(), digest)

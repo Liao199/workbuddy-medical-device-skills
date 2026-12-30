@@ -19,7 +19,7 @@ from urllib.parse import unquote
 
 
 PACKAGE_NAME = "workbuddy-medical-device-skills"
-PACKAGE_VERSION = "0.4.0-workbuddy.1"
+PACKAGE_VERSION = "0.5.0-workbuddy.1"
 SKILL_NAMES = (
     "jim-13485-gmp",
     "jim-sted-mdr-50k",
@@ -235,6 +235,9 @@ def workbuddy_home(explicit: str | os.PathLike[str] | None = None) -> Path:
     env_home = os.environ.get("WORKBUDDY_HOME")
     if env_home:
         return Path(env_home).expanduser().resolve()
+    config_home = os.environ.get("WORKBUDDY_CONFIG_DIR")
+    if config_home:
+        return Path(config_home).expanduser().resolve()
     return (Path.home() / ".workbuddy").resolve()
 
 
@@ -370,8 +373,12 @@ def package_all(root: Path, output_dir: Path) -> list[Path]:
     root = Path(root).resolve()
     output_dir = Path(output_dir).resolve()
     report = validate_package(root)
+    from _expert import package_expert_zip, validate_expert_package
+
+    validate_expert_package(root)
     individual_dir = output_dir / "workbuddy-skills"
     outputs = [package_skill_zip(skill, individual_dir) for skill in report.skills]
+    outputs.append(package_expert_zip(root, output_dir / "workbuddy-experts"))
     bundle = output_dir / f"{PACKAGE_NAME}-{PACKAGE_VERSION}.zip"
     temporary = bundle.with_suffix(".zip.tmp-" + uuid.uuid4().hex[:8])
     include = (
@@ -381,6 +388,7 @@ def package_all(root: Path, output_dir: Path) -> list[Path]:
         "LICENSES",
         "NOTICE",
         "skills",
+        "expert",
         "scripts",
         "test",
         "install.ps1",

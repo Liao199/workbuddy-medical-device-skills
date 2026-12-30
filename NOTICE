@@ -96,6 +96,21 @@ WorkBuddy adaptation (2026-12-30)
   79ec2b73e12235616ee93568bc9348c65a5cd066. Their upstream licenses and
   attribution remain in force. The adapter tooling is Apache-2.0.
 
+WorkBuddy native Expert addition (2026-12-30)
+----------------------------------------------
+- Added expert/medical-device-regulatory-expert, a WorkBuddy v2 Agent-type
+  expert named "注册合规领航员 / MedReg Navigator".
+- Added original expert metadata, routing prompt, README, and a generated
+  512x512 PNG avatar. The expert tooling and added text are Apache-2.0.
+- The expert bundles unchanged copies of the five skill directories under
+  its own skills/ directory and carries the same upstream attribution,
+  trademark notice, and license texts.
+- Extended the installer to place the expert under the user's my-experts
+  marketplace, merge its marketplace.json registration with backup/rollback,
+  and create the local WorkBuddy adoption marker. Added an Expert ZIP and
+  validation/regression checks. No marketplace publishing or endorsement by
+  WorkBuddy, MedXpert, or any regulator is implied.
+
 Trademarks
 ----------
 MedXpert, SynomosAI and LGD are project identifiers of the upstream author. They
